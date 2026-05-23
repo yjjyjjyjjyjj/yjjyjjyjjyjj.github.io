@@ -1,1 +1,788 @@
-test
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>백엔드 개발자 전영준 | 포트폴리오</title>
+    <style>
+      :root {
+        --bg: #f7f8f4;
+        --surface: #ffffff;
+        --surface-soft: #eef6f2;
+        --ink: #17212b;
+        --muted: #607080;
+        --line: #dfe6df;
+        --teal: #0f766e;
+        --coral: #e85d3f;
+        --shadow: 0 18px 55px rgba(23, 33, 43, 0.12);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 72px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter, Pretendard, "Noto Sans KR", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.65;
+      }
+
+      body.nav-open {
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid rgba(223, 230, 223, 0.9);
+        background: rgba(247, 248, 244, 0.94);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1120px, calc(100% - 40px));
+        min-height: 72px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        position: relative;
+        z-index: 41;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        position: relative;
+        z-index: 41;
+      }
+
+      .nav-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #334454;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        padding: 8px 10px;
+        border-radius: 999px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        background: var(--surface-soft);
+        color: var(--teal);
+        outline: none;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .hero,
+      .section {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      .hero {
+        min-height: calc(100vh - 72px);
+        display: grid;
+        align-items: center;
+        padding: 34px 0 78px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+        align-items: center;
+        gap: 54px;
+      }
+
+      .section {
+        padding: 92px 0;
+      }
+
+      .section:nth-of-type(even) {
+        background: var(--surface);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: var(--teal);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 22px;
+        font-size: clamp(44px, 8vw, 74px);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 14px;
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.18;
+      }
+
+      h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .lead {
+        max-width: 680px;
+        margin-bottom: 30px;
+        color: #3d4c5a;
+        font-size: 19px;
+      }
+
+      .intro-history {
+        margin-top: 26px;
+      }
+
+      .intro-history strong {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .intro-history ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .intro-history li {
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .hero-visual img {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        object-fit: cover;
+      }
+
+      .section-head {
+        margin-bottom: 40px;
+      }
+
+      .card {
+        min-height: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .skill-groups {
+        display: grid;
+        gap: 42px;
+      }
+
+      .skill-group h3 {
+        margin-bottom: 22px;
+        color: #425364;
+        font-size: 17px;
+      }
+
+      .skill-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 48px;
+      }
+
+      .skill-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .skill-icon {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+      }
+
+      .skill-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .skill-item span:last-child {
+        color: #566677;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .project-card {
+        overflow: hidden;
+      }
+
+      .project-thumb {
+        min-height: 210px;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.9) 12px, transparent 1px),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.9) 12px, transparent 1px),
+          linear-gradient(135deg, #d9e2e9, #eef2f5);
+        background-size: 26px 26px, 26px 26px, auto;
+      }
+
+      .project-thumb img {
+        width: 100%;
+        height: 100%;
+        min-height: 210px;
+        object-fit: cover;
+      }
+
+      .project-body {
+        padding: 24px;
+      }
+
+      .project-body p,
+      .timeline-item p,
+      .cert-card p,
+      .contact-card p {
+        color: var(--muted);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 116px minmax(0, 1fr);
+        gap: 18px;
+        padding: 24px;
+      }
+
+      .timeline-year {
+        color: var(--coral);
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .cert-grid,
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .cert-card,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .contact-card {
+        display: grid;
+        gap: 14px;
+      }
+
+      .contact-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0;
+      }
+
+      .contact-icon {
+        width: 22px;
+        height: 22px;
+        color: var(--teal);
+        flex: 0 0 22px;
+      }
+
+      .contact-value {
+        margin: 0;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .github-link {
+        display: inline-block;
+        color: inherit;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        margin-top: 8px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #f1f5f3;
+        color: #3b4b58;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .footer-inner {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 18px 0 28px;
+        color: var(--muted);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      @media (min-width: 901px) and (pointer: fine) {
+        html {
+          scroll-snap-type: y mandatory;
+        }
+      }
+
+      @media (max-width: 900px) {
+        html {
+          scroll-snap-type: none;
+        }
+
+        body.nav-open .topbar {
+          position: fixed;
+          inset: 0;
+          z-index: 200;
+          border-bottom: none;
+          background: rgba(247, 248, 244, 0.98);
+          overflow-y: auto;
+        }
+
+        .nav {
+          width: calc(100% - 28px);
+          min-height: 64px;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px;
+        }
+
+        body.nav-open .nav {
+          width: calc(100% - 28px);
+          min-height: 100%;
+          align-content: flex-start;
+          padding: 12px 0 24px;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          margin-left: auto;
+        }
+
+        .nav-links {
+          position: static;
+          z-index: auto;
+          width: 100%;
+          display: none;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          gap: 10px;
+          padding: 8px 0 0;
+          background: transparent;
+          backdrop-filter: none;
+          font-size: 18px;
+          overflow-y: visible;
+        }
+
+        .nav.is-open .nav-links {
+          display: flex;
+        }
+
+        .nav-links a {
+          width: 100%;
+          padding: 14px 16px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: var(--surface);
+          text-align: center;
+          font-weight: 700;
+        }
+
+        .hero-grid,
+        .project-grid,
+        .cert-grid,
+        .contact-grid,
+        .skill-list {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          order: 2;
+        }
+
+        .hero-visual {
+          order: 1;
+        }
+
+        .timeline-item {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .section,
+        .hero {
+          padding: 52px 0 72px;
+        }
+
+        .github-link {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" id="site-nav">
+        <a class="brand" href="#intro">YJJ Portfolio</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="메뉴 열기"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#intro">Introduction</a>
+          <a href="#skills">Skills</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#awards">Awards</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="intro">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Introduction</p>
+            <h1>
+              안녕하세요<br />
+              저는 백엔드 개발자<br />
+              전영준입니다.
+            </h1>
+            <p class="lead">
+              다양한 웹 서비스와 솔루션 개발을 경험하며, 새로운 경험을 두려워 하지
+              않습니다. 꾸준히 공부하고 발전하는 개발자가 되는 것이 목표입니다.
+            </p>
+            <div class="intro-history">
+              <strong>약력</strong>
+              <ul>
+                <li>대구소프트웨어고등학교 졸업 2019</li>
+                <li>푸른들소프트 개발자 근무 2018.12 ~ 2020.02</li>
+                <li>SPHERE AX 개발자 근무 2020.03 ~ 2024.03</li>
+                <li>가천대학교 재학중(3학년) 2024.03~</li>
+              </ul>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="./main.jpg" alt="전영준 프로필 사진" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Skills</p>
+            <h2>보유 스킬</h2>
+          </div>
+          <div class="skill-groups">
+            <section class="skill-group">
+              <h3>사용하는 언어 및 프레임워크</h3>
+              <div class="skill-list">
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/php.svg" alt="PHP 아이콘" /></span><span>PHP</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/codeigniter.svg" alt="CodeIgniter 아이콘" /></span><span>CodeIgniter</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/laravel.svg" alt="Laravel 아이콘" /></span><span>Laravel</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/nodejs.svg" alt="Node.js 아이콘" /></span><span>Node.js</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/java.svg" alt="JAVA 아이콘" /></span><span>JAVA</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/spring.svg" alt="Spring 아이콘" /></span><span>Spring</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/mysql.svg" alt="MySQL 아이콘" /></span><span>MySQL</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/shellscript.svg" alt="ShellScript 아이콘" /></span><span>ShellScript</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/html5.svg" alt="HTML 아이콘" /></span><span>HTML</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/css3.svg" alt="CSS 아이콘" /></span><span>CSS</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/javascript.svg" alt="JavaScript 아이콘" /></span><span>JavaScript</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/vuejs.svg" alt="Vue.js 아이콘" /></span><span>Vue.js</span></div>
+              </div>
+            </section>
+
+            <section class="skill-group">
+              <h3>개발도구</h3>
+              <div class="skill-list">
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/intellij.svg" alt="IntelliJ 아이콘" /></span><span>IntelliJ</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/vscode.svg" alt="vsCode 아이콘" /></span><span>vsCode</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/git.svg" alt="Git 아이콘" /></span><span>Git</span></div>
+                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/svn.svg" alt="SVN 아이콘" /></span><span>SVN</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Works</p>
+            <h2>포트폴리오</h2>
+          </div>
+          <div class="project-grid">
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/maechulup.png" alt="매출업 서비스 화면" /></div>
+              <div class="project-body">
+                <h3>매출업</h3>
+                <p>소상공인을 위한 어플입니다. 업체 홍보 자료를 작성하여 저장된 주소록으로 문자메시지 전송하는 솔루션을 개발했습니다.</p>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/purun-broadcast.png" alt="푸른방송 홈페이지 화면" /></div>
+              <div class="project-body">
+                <h3>푸른방송</h3>
+                <p>대구 지역 케이블TV 푸른방송 홈페이지 리뉴얼 작업을 하였습니다.</p>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/a-box.png" alt="A-box 프로그램 화면" /></div>
+              <div class="project-body">
+                <h3>A-box</h3>
+                <p>암웨이 판매자들을 위한 프로그램 유지보수 작업 하였습니다.(자동 결제 + GCM 푸시 모듈 FCM 교체)</p>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/별별인권체험관.png" alt="별별인권체험관 프로젝트 화면" /></div>
+              <div class="project-body">
+                <h3>별별인권체험관</h3>
+                <p>별별인권체험관 스탬프 투어 앱 API 서버 개발에 참여하였습니다.</p>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/CrowdWatcher.png" alt="CrowdWatcher 대시보드 화면" /></div>
+              <div class="project-body">
+                <h3>군중제어 솔루션</h3>
+                <p>사내 솔루션인 군중제어솔루션[CrowdWatcher] 대시보드를 개발하였습니다.</p>
+              </div>
+            </article>
+            <article class="card project-card">
+              <div class="project-thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카 돼지 열병 감시 시스템 대시보드 화면" /></div>
+              <div class="project-body">
+                <h3>ASF 아프리카 돼지 열병 감시 시스템</h3>
+                <p>국립생태원에서 수주받은 ASF 아프리카 돼지 열병 감시 시스템 대시보드를 개발하였습니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="awards">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Awards</p>
+            <h2>수상경력</h2>
+          </div>
+          <div class="timeline">
+            <article class="card timeline-item">
+              <div class="timeline-year">2017</div>
+              <div>
+                <h3>단국대 집현전 해커톤 - 자유주제 장려상 수상</h3>
+                <p>노쇼 방지 요식업 솔루션</p>
+              </div>
+            </article>
+            <article class="card timeline-item">
+              <div class="timeline-year">2017</div>
+              <div>
+                <h3>대구소프트웨어고등학교 해커톤 동상 수상</h3>
+                <p>사감 피하기 게임 제작</p>
+              </div>
+            </article>
+            <article class="card timeline-item">
+              <div class="timeline-year">2026</div>
+              <div>
+                <h3>학교 포탈 취약점 발견으로 인한 가천 인재상 수상</h3>
+                <p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="certificates">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Certificates</p>
+            <h2>자격증</h2>
+          </div>
+          <div class="cert-grid">
+            <article class="card cert-card"><h3>정보처리기능사</h3><span class="tag">취득</span></article>
+            <article class="card cert-card"><h3>컴퓨터활용능력 2급</h3><span class="tag">취득</span></article>
+            <article class="card cert-card"><h3>정보처리기사</h3><span class="tag">취득 예정(필기합격)</span></article>
+            <article class="card cert-card"><h3>SQLD</h3><span class="tag">취득 예정</span></article>
+            <article class="card cert-card"><h3>리눅스마스터</h3><span class="tag">취득 예정</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Contact</p>
+            <h2>연락처</h2>
+          </div>
+          <div class="contact-grid">
+            <article class="card contact-card">
+              <h3 class="contact-label">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.61 2.62a2 2 0 0 1-.45 2.11L8 9.59a16 16 0 0 0 6.4 6.4l1.14-1.27a2 2 0 0 1 2.11-.45c.84.28 1.72.49 2.62.61A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                Phone
+              </h3>
+              <p class="contact-value">010-5378-9514</p>
+            </article>
+            <article class="card contact-card">
+              <h3 class="contact-label">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                Email
+              </h3>
+              <p class="contact-value">yj951442@gmail.com</p>
+            </article>
+            <article class="card contact-card">
+              <h3 class="contact-label">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 18 4.77 5.07 5.07 0 0 0 17.91 1S16.73.65 14 2.48a13.38 13.38 0 0 0-8 0C3.27.65 2.09 1 2.09 1A5.07 5.07 0 0 0 2 4.77 5.44 5.44 0 0 0 .5 8.52c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 6 18.13V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                GitHub
+              </h3>
+              <p class="contact-value">
+                <a class="github-link" href="https://github.com/yjjyjjyjjyjj" target="_blank" rel="noreferrer">https://github.com/yjjyjjyjjyjj</a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">© 2026. 전영준 All rights reserved</div>
+    </footer>
+
+    <script>
+      const siteNav = document.getElementById("site-nav");
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.querySelectorAll(".nav-links a");
+
+      if (siteNav && navToggle) {
+        const closeNav = () => {
+          siteNav.classList.remove("is-open");
+          document.body.classList.remove("nav-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        };
+
+        navToggle.addEventListener("click", () => {
+          const isOpen = siteNav.classList.toggle("is-open");
+          document.body.classList.toggle("nav-open", isOpen);
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", closeNav);
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 900) {
+            closeNav();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
