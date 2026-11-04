@@ -4,532 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>백엔드 개발자 전영준 | 포트폴리오</title>
-    <style>
-      :root {
-        --bg: #f7f8f4;
-        --surface: #ffffff;
-        --surface-soft: #eef6f2;
-        --ink: #17212b;
-        --muted: #607080;
-        --line: #dfe6df;
-        --teal: #0f766e;
-        --coral: #e85d3f;
-        --shadow: 0 18px 55px rgba(23, 33, 43, 0.12);
-        --radius: 8px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 72px;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family:
-          Inter, Pretendard, "Noto Sans KR", system-ui, -apple-system,
-          BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.65;
-      }
-
-      body.nav-open {
-        overflow: hidden;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        border-bottom: 1px solid rgba(223, 230, 223, 0.9);
-        background: rgba(247, 248, 244, 0.94);
-        backdrop-filter: blur(18px);
-      }
-
-      .nav {
-        width: min(1120px, calc(100% - 40px));
-        min-height: 72px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-      }
-
-      .brand {
-        position: relative;
-        z-index: 41;
-        font-size: 18px;
-        font-weight: 800;
-      }
-
-      .nav-toggle {
-        display: none;
-        width: 42px;
-        height: 42px;
-        padding: 0;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink);
-        cursor: pointer;
-        position: relative;
-        z-index: 41;
-      }
-
-      .nav-toggle svg {
-        width: 20px;
-        height: 20px;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        color: #334454;
-        font-size: 14px;
-      }
-
-      .nav-links a {
-        padding: 8px 10px;
-        border-radius: 999px;
-      }
-
-      .nav-links a:hover,
-      .nav-links a:focus-visible {
-        background: var(--surface-soft);
-        color: var(--teal);
-        outline: none;
-      }
-
-      main {
-        overflow: hidden;
-      }
-
-      .wrap {
-        width: min(1120px, calc(100% - 40px));
-        margin: 0 auto;
-      }
-
-      .hero,
-      .section {
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-      }
-
-      .hero {
-        min-height: calc(100vh - 72px);
-        display: grid;
-        align-items: center;
-        padding: 34px 0 78px;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
-        align-items: center;
-        gap: 54px;
-      }
-
-      .section {
-        padding: 92px 0;
-      }
-
-      .section:nth-of-type(even) {
-        background: var(--surface);
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 18px;
-        color: var(--teal);
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 28px;
-        height: 2px;
-        background: var(--teal);
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
-      }
-
-      h1 {
-        max-width: 780px;
-        margin-bottom: 22px;
-        font-size: clamp(44px, 8vw, 74px);
-        line-height: 1.04;
-        letter-spacing: 0;
-      }
-
-      h2 {
-        margin-bottom: 14px;
-        font-size: clamp(30px, 4vw, 44px);
-        line-height: 1.18;
-      }
-
-      h3 {
-        margin-bottom: 10px;
-        font-size: 20px;
-        line-height: 1.35;
-      }
-
-      .lead {
-        max-width: 680px;
-        margin-bottom: 30px;
-        color: #3d4c5a;
-        font-size: 19px;
-      }
-
-      .intro-history {
-        margin-top: 26px;
-      }
-
-      .intro-history strong {
-        display: block;
-        margin-bottom: 12px;
-        font-size: 16px;
-      }
-
-      .intro-history ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: grid;
-        gap: 10px;
-      }
-
-      .intro-history li {
-        color: var(--muted);
-        font-size: 16px;
-      }
-
-      .hero-visual img {
-        width: 100%;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        object-fit: cover;
-      }
-
-      .section-head {
-        margin-bottom: 40px;
-      }
-
-      .card {
-        min-height: 100%;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-      }
-
-      .skill-groups {
-        display: grid;
-        gap: 42px;
-      }
-
-      .skill-group h3 {
-        margin-bottom: 22px;
-        color: #425364;
-        font-size: 17px;
-      }
-
-      .skill-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 48px;
-      }
-
-      .skill-item {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-
-      .skill-icon {
-        width: 44px;
-        height: 44px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 44px;
-      }
-
-      .skill-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .skill-item span:last-child {
-        color: #566677;
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .project-card {
-        overflow: hidden;
-      }
-
-      .project-thumb {
-        min-height: 210px;
-        background:
-          linear-gradient(90deg, rgba(255, 255, 255, 0.9) 12px, transparent 1px),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.9) 12px, transparent 1px),
-          linear-gradient(135deg, #d9e2e9, #eef2f5);
-        background-size: 26px 26px, 26px 26px, auto;
-      }
-
-      .project-thumb img {
-        width: 100%;
-        height: 100%;
-        min-height: 210px;
-        object-fit: cover;
-      }
-
-      .project-body {
-        padding: 24px;
-      }
-
-      .project-body p,
-      .timeline-item p,
-      .cert-card p,
-      .contact-card p {
-        color: var(--muted);
-      }
-
-      .timeline {
-        display: grid;
-        gap: 16px;
-      }
-
-      .timeline-item {
-        display: grid;
-        grid-template-columns: 116px minmax(0, 1fr);
-        gap: 18px;
-        padding: 24px;
-      }
-
-      .timeline-year {
-        color: var(--coral);
-        font-size: 16px;
-        font-weight: 800;
-      }
-
-      .cert-grid,
-      .contact-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .cert-card,
-      .contact-card {
-        padding: 24px;
-      }
-
-      .contact-card {
-        display: grid;
-        gap: 14px;
-      }
-
-      .contact-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 0;
-      }
-
-      .contact-icon {
-        width: 22px;
-        height: 22px;
-        color: var(--teal);
-        flex: 0 0 22px;
-      }
-
-      .contact-value {
-        margin: 0;
-        color: var(--ink);
-        font-size: 16px;
-        font-weight: 700;
-      }
-
-      .github-link {
-        display: inline-block;
-        color: inherit;
-        font-size: 15px;
-        white-space: nowrap;
-      }
-
-      .tag {
-        display: inline-flex;
-        align-items: center;
-        min-height: 30px;
-        margin-top: 8px;
-        padding: 0 10px;
-        border-radius: 999px;
-        background: #f1f5f3;
-        color: #3b4b58;
-        font-size: 13px;
-        font-weight: 700;
-      }
-
-      .site-footer {
-        border-top: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.75);
-      }
-
-      .footer-inner {
-        width: min(1120px, calc(100% - 40px));
-        margin: 0 auto;
-        padding: 18px 0 28px;
-        color: var(--muted);
-        font-size: 14px;
-        text-align: center;
-      }
-
-      @media (min-width: 901px) and (pointer: fine) {
-        html {
-          scroll-snap-type: y mandatory;
-        }
-      }
-
-      @media (max-width: 900px) {
-        html {
-          scroll-snap-type: none;
-        }
-
-        body.nav-open .topbar {
-          position: fixed;
-          inset: 0;
-          z-index: 200;
-          border-bottom: none;
-          background: rgba(247, 248, 244, 0.98);
-          overflow-y: auto;
-        }
-
-        .nav {
-          width: calc(100% - 28px);
-          min-height: 64px;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 12px;
-        }
-
-        body.nav-open .nav {
-          width: calc(100% - 28px);
-          min-height: 100%;
-          align-content: flex-start;
-          padding: 12px 0 24px;
-        }
-
-        .nav-toggle {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          margin-left: auto;
-        }
-
-        .nav-links {
-          position: static;
-          z-index: auto;
-          width: 100%;
-          display: none;
-          flex-direction: column;
-          align-items: stretch;
-          justify-content: flex-start;
-          gap: 10px;
-          padding: 8px 0 0;
-          background: transparent;
-          backdrop-filter: none;
-          font-size: 18px;
-          overflow-y: visible;
-        }
-
-        .nav.is-open .nav-links {
-          display: flex;
-        }
-
-        .nav-links a {
-          width: 100%;
-          padding: 14px 16px;
-          border: 1px solid var(--line);
-          border-radius: 10px;
-          background: var(--surface);
-          text-align: center;
-          font-weight: 700;
-        }
-
-        .hero-grid,
-        .project-grid,
-        .cert-grid,
-        .contact-grid,
-        .skill-list {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-copy {
-          order: 2;
-        }
-
-        .hero-visual {
-          order: 1;
-        }
-
-        .timeline-item {
-          grid-template-columns: 1fr;
-          gap: 8px;
-        }
-
-        .section,
-        .hero {
-          padding: 52px 0 72px;
-        }
-
-        .github-link {
-          font-size: 14px;
-        }
-      }
-    </style>
+    <meta name="description" content="백엔드 개발자 전영준의 포트폴리오. 웹 서비스, 영상 스트리밍, 솔루션 대시보드 개발 경험을 소개합니다." />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
     <header class="topbar">
-      <nav class="nav" id="site-nav">
-        <a class="brand" href="#intro">YJJ Portfolio</a>
+      <nav class="nav" id="site-nav" aria-label="주 메뉴">
+        <a class="brand" href="#intro">YJJ<span> / Portfolio</span></a>
         <button
           class="nav-toggle"
           type="button"
           aria-expanded="false"
-          aria-controls="nav-links"
+          aria-controls="mobile-menu"
           aria-label="메뉴 열기"
         >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -541,21 +28,27 @@
           <a href="#skills">Skills</a>
           <a href="#portfolio">Portfolio</a>
           <a href="#awards">Awards</a>
-          <a href="#certificates">Certificates</a>
+          <a href="#certificates" hidden>Certificates</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
     </header>
 
-    <main>
+    <dialog class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴">
+      <div class="menu-top"><span class="brand">YJJ<span> / Portfolio</span></span><button class="menu-close" type="button" aria-label="메뉴 닫기" title="메뉴 닫기">&times;</button></div>
+      <nav class="mobile-links" aria-label="모바일 주 메뉴"></nav>
+      <a class="menu-email" href="mailto:yj951442@gmail.com">yj951442@gmail.com</a>
+    </dialog>
+
+    <main id="main">
       <section class="hero" id="intro">
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Introduction</p>
             <h1>
-              안녕하세요<br />
-              저는 백엔드 개발자<br />
-              전영준입니다.
+              <span class="greeting">안녕하세요.</span>
+              <span class="role">저는 백엔드 개발자</span>
+              <span class="name">전영준<span>입니다.</span></span>
             </h1>
             <p class="lead">
               다양한 웹 서비스와 솔루션 개발을 경험하며, 새로운 경험을 두려워 하지
@@ -564,15 +57,16 @@
             <div class="intro-history">
               <strong>약력</strong>
               <ul>
-                <li>대구소프트웨어고등학교 졸업 2019</li>
-                <li>푸른들소프트 개발자 근무 2018.12 ~ 2020.02</li>
-                <li>SPHERE AX 개발자 근무 2020.03 ~ 2024.03</li>
-                <li>가천대학교 재학중(3학년) 2024.03~</li>
+                <li><span>대구소프트웨어고등학교 졸업</span><time>2019</time></li>
+                <li><span>푸른들소프트 개발자 근무</span><time>2018.12 ~ 2020.02</time></li>
+                <li><span>SPHERE AX 개발자 근무</span><time>2020.03 ~ 2024.03</time></li>
+                <li><span>가천대학교 재학중(3학년)</span><time>2024.03 ~</time></li>
               </ul>
             </div>
           </div>
           <div class="hero-visual">
-            <img src="./main.jpg" alt="전영준 프로필 사진" />
+            <img src="./main.jpg" alt="전영준 프로필 사진" width="1080" height="1440" fetchpriority="high" />
+            <div class="portrait-divider" aria-hidden="true"></div>
           </div>
         </div>
       </section>
@@ -672,7 +166,7 @@
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow">Awards</p>
-            <h2>수상경력</h2>
+            <h2>대회/공모전</h2>
           </div>
           <div class="timeline">
             <article class="card timeline-item">
@@ -696,11 +190,18 @@
                 <p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p>
               </div>
             </article>
+            <article class="card timeline-item">
+              <div class="timeline-year">2026</div>
+              <div>
+                <h3>교내 메이커톤 참여</h3>
+                <p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여하였습니다.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="certificates">
+      <section class="section" id="certificates" hidden>
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow">Certificates</p>
@@ -728,14 +229,14 @@
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.61 2.62a2 2 0 0 1-.45 2.11L8 9.59a16 16 0 0 0 6.4 6.4l1.14-1.27a2 2 0 0 1 2.11-.45c.84.28 1.72.49 2.62.61A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 Phone
               </h3>
-              <p class="contact-value">010-5378-9514</p>
+              <p class="contact-value"><a href="tel:01053789514">010-5378-9514</a></p>
             </article>
             <article class="card contact-card">
               <h3 class="contact-label">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 Email
               </h3>
-              <p class="contact-value">yj951442@gmail.com</p>
+              <p class="contact-value"><a href="mailto:yj951442@gmail.com">yj951442@gmail.com</a></p>
             </article>
             <article class="card contact-card">
               <h3 class="contact-label">
@@ -752,37 +253,9 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">© 2026. 전영준 All rights reserved</div>
+      <div class="footer-inner"><span>© 2026. All rights reserved</span><a href="#intro">Back to top <span aria-hidden="true">↑</span></a></div>
     </footer>
 
-    <script>
-      const siteNav = document.getElementById("site-nav");
-      const navToggle = document.querySelector(".nav-toggle");
-      const navLinks = document.querySelectorAll(".nav-links a");
-
-      if (siteNav && navToggle) {
-        const closeNav = () => {
-          siteNav.classList.remove("is-open");
-          document.body.classList.remove("nav-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        };
-
-        navToggle.addEventListener("click", () => {
-          const isOpen = siteNav.classList.toggle("is-open");
-          document.body.classList.toggle("nav-open", isOpen);
-          navToggle.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        navLinks.forEach((link) => {
-          link.addEventListener("click", closeNav);
-        });
-
-        window.addEventListener("resize", () => {
-          if (window.innerWidth > 900) {
-            closeNav();
-          }
-        });
-      }
-    </script>
+    <script src="./script.js" defer></script>
   </body>
 </html>
