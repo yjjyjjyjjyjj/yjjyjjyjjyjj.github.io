@@ -5,257 +5,169 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>백엔드 개발자 전영준 | 포트폴리오</title>
     <meta name="description" content="백엔드 개발자 전영준의 포트폴리오. 웹 서비스, 영상 스트리밍, 솔루션 대시보드 개발 경험을 소개합니다." />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
-    <header class="topbar">
-      <nav class="nav" id="site-nav" aria-label="주 메뉴">
-        <a class="brand" href="#intro">YJJ<span> / Portfolio</span></a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="메뉴 열기"
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-        <div class="nav-links" id="nav-links">
-          <a href="#intro">Introduction</a>
-          <a href="#skills">Skills</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#awards">Awards</a>
-          <a href="#certificates" hidden>Certificates</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
 
-    <dialog class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴">
-      <div class="menu-top"><span class="brand">YJJ<span> / Portfolio</span></span><button class="menu-close" type="button" aria-label="메뉴 닫기" title="메뉴 닫기">&times;</button></div>
-      <nav class="mobile-links" aria-label="모바일 주 메뉴"></nav>
-      <a class="menu-email" href="mailto:yj951442@gmail.com">yj951442@gmail.com</a>
-    </dialog>
+    <header class="topbar">
+      <div class="wrap bar">
+        <nav aria-label="주 메뉴">
+          <ol class="route" lang="en">
+            <li class="current"><a href="#intro" aria-current="location"><span>Intro</span></a></li>
+            <li><a href="#skills"><span>Skills</span></a></li>
+            <li><a href="#portfolio"><span>Works</span></a></li>
+            <li><a href="#awards"><span>Awards</span></a></li>
+            <li><a href="#contact"><span>Contact</span></a></li>
+          </ol>
+        </nav>
+        <div class="actions">
+          <a class="btn ghost" href="https://github.com/yjjyjjyjjyjj" target="_blank" rel="noreferrer" aria-label="GitHub 열기" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
+          </a>
+          <a class="btn solid" href="mailto:yj951442@gmail.com" aria-label="이메일 보내기" title="이메일 보내기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
 
     <main id="main">
       <section class="hero" id="intro">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Introduction</p>
-            <h1>
-              <span class="greeting">안녕하세요.</span>
-              <span class="role">저는 백엔드 개발자</span>
-              <span class="name">전영준<span>입니다.</span></span>
-            </h1>
-            <p class="lead">
-              다양한 웹 서비스와 솔루션 개발을 경험하며, 새로운 경험을 두려워 하지
-              않습니다. 꾸준히 공부하고 발전하는 개발자가 되는 것이 목표입니다.
-            </p>
-            <div class="intro-history">
-              <strong>약력</strong>
-              <ul>
-                <li><span>대구소프트웨어고등학교 졸업</span><time>2019</time></li>
-                <li><span>푸른들소프트 개발자 근무</span><time>2018.12 ~ 2020.02</time></li>
-                <li><span>SPHERE AX 개발자 근무</span><time>2020.03 ~ 2024.03</time></li>
-                <li><span>가천대학교 재학중(3학년)</span><time>2024.03 ~</time></li>
-              </ul>
+        <div class="wrap">
+          <div class="hero-top">
+            <div>
+              <p class="hello">안녕하세요.</p>
+              <h1><small>저는 백엔드 개발자</small>전영준입니다.</h1>
+              <p class="lead">다양한 웹 서비스와 솔루션 개발을 경험하며, 새로운 경험을 두려워 하지 않습니다. 꾸준히 공부하고 발전하는 개발자가 되는 것이 목표입니다.</p>
             </div>
+            <div class="portrait"><img src="./main.jpg" alt="전영준 프로필 사진" width="1080" height="1440" fetchpriority="high" /></div>
           </div>
-          <div class="hero-visual">
-            <img src="./main.jpg" alt="전영준 프로필 사진" width="1080" height="1440" fetchpriority="high" />
-            <div class="portrait-divider" aria-hidden="true"></div>
+
+          <div class="map">
+            <h2>약력</h2>
+            <ol class="stations">
+              <li class="station"><strong>대구소프트웨어고등학교 졸업</strong><time>2019</time></li>
+              <li class="station"><strong>푸른들소프트 개발자 근무</strong><time>2018.12 ~ 2020.02</time></li>
+              <li class="station"><strong>SPHERE AX 개발자 근무</strong><time>2020.03 ~ 2024.03</time></li>
+              <li class="station now"><strong>가천대학교 재학중(3학년)</strong><time>2024.03 ~</time></li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section class="section" id="skills">
+      <section class="section alt" id="skills">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Skills</p>
-            <h2>보유 스킬</h2>
-          </div>
-          <div class="skill-groups">
-            <section class="skill-group">
-              <h3>사용하는 언어 및 프레임워크</h3>
-              <div class="skill-list">
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/php.svg" alt="PHP 아이콘" /></span><span>PHP</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/codeigniter.svg" alt="CodeIgniter 아이콘" /></span><span>CodeIgniter</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/laravel.svg" alt="Laravel 아이콘" /></span><span>Laravel</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/nodejs.svg" alt="Node.js 아이콘" /></span><span>Node.js</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/java.svg" alt="JAVA 아이콘" /></span><span>JAVA</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/spring.svg" alt="Spring 아이콘" /></span><span>Spring</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/mysql.svg" alt="MySQL 아이콘" /></span><span>MySQL</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/shellscript.svg" alt="ShellScript 아이콘" /></span><span>ShellScript</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/html5.svg" alt="HTML 아이콘" /></span><span>HTML</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/css3.svg" alt="CSS 아이콘" /></span><span>CSS</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/javascript.svg" alt="JavaScript 아이콘" /></span><span>JavaScript</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/vuejs.svg" alt="Vue.js 아이콘" /></span><span>Vue.js</span></div>
+          <h2 class="sign" lang="en">Skills</h2>
+          <div class="skill-cols">
+            <div>
+              <h3 lang="en">Language &amp; Framework</h3>
+              <div class="chips">
+                <span class="chip"><img src="./assets/skills/php.svg" alt="" />PHP</span>
+                <span class="chip"><img src="./assets/skills/codeigniter.svg" alt="" />CodeIgniter</span>
+                <span class="chip"><img src="./assets/skills/laravel.svg" alt="" />Laravel</span>
+                <span class="chip"><img src="./assets/skills/nodejs.svg" alt="" />Node.js</span>
+                <span class="chip"><img src="./assets/skills/java.svg" alt="" />JAVA</span>
+                <span class="chip"><img src="./assets/skills/spring.svg" alt="" />Spring</span>
+                <span class="chip"><img src="./assets/skills/mysql.svg" alt="" />MySQL</span>
+                <span class="chip"><img src="./assets/skills/shellscript.svg" alt="" />ShellScript</span>
+                <span class="chip"><img src="./assets/skills/html5.svg" alt="" />HTML</span>
+                <span class="chip"><img src="./assets/skills/css3.svg" alt="" />CSS</span>
+                <span class="chip"><img src="./assets/skills/javascript.svg" alt="" />JavaScript</span>
+                <span class="chip"><img src="./assets/skills/vuejs.svg" alt="" />Vue.js</span>
               </div>
-            </section>
-
-            <section class="skill-group">
-              <h3>개발도구</h3>
-              <div class="skill-list">
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/intellij.svg" alt="IntelliJ 아이콘" /></span><span>IntelliJ</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/vscode.svg" alt="vsCode 아이콘" /></span><span>vsCode</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/git.svg" alt="Git 아이콘" /></span><span>Git</span></div>
-                <div class="skill-item"><span class="skill-icon"><img src="./assets/skills/svn.svg" alt="SVN 아이콘" /></span><span>SVN</span></div>
+            </div>
+            <div>
+              <h3 lang="en">Tools</h3>
+              <div class="chips">
+                <span class="chip"><img src="./assets/skills/intellij.svg" alt="" />IntelliJ</span>
+                <span class="chip"><img src="./assets/skills/vscode.svg" alt="" />vsCode</span>
+                <span class="chip"><img src="./assets/skills/git.svg" alt="" />Git</span>
+                <span class="chip"><img src="./assets/skills/svn.svg" alt="" />SVN</span>
               </div>
-            </section>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="section" id="portfolio">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Works</p>
-            <h2>포트폴리오</h2>
-          </div>
-          <div class="project-grid">
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/maechulup.png" alt="매출업 서비스 화면" /></div>
-              <div class="project-body">
-                <h3>매출업</h3>
-                <p>소상공인을 위한 어플입니다. 업체 홍보 자료를 작성하여 저장된 주소록으로 문자메시지 전송하는 솔루션을 개발했습니다.</p>
-              </div>
+          <h2 class="sign" lang="en">Works</h2>
+          <div class="projects">
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/maechulup.png" alt="매출업 서비스 화면" loading="lazy" /></div>
+              <h3>매출업</h3>
+              <p>소상공인을 위한 어플입니다. 업체 홍보 자료를 작성하여 저장된 주소록으로 문자메시지 전송하는 솔루션을 개발했습니다.</p>
             </article>
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/purun-broadcast.png" alt="푸른방송 홈페이지 화면" /></div>
-              <div class="project-body">
-                <h3>푸른방송</h3>
-                <p>대구 지역 케이블TV 푸른방송 홈페이지 리뉴얼 작업을 하였습니다.</p>
-              </div>
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/purun-broadcast.png" alt="푸른방송 홈페이지 화면" loading="lazy" /></div>
+              <h3>푸른방송</h3>
+              <p>대구 지역 케이블TV 푸른방송 홈페이지 리뉴얼 작업을 하였습니다.</p>
             </article>
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/a-box.png" alt="A-box 프로그램 화면" /></div>
-              <div class="project-body">
-                <h3>A-box</h3>
-                <p>암웨이 판매자들을 위한 프로그램 유지보수 작업 하였습니다.(자동 결제 + GCM 푸시 모듈 FCM 교체)</p>
-              </div>
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/a-box.png" alt="A-box 프로그램 화면" loading="lazy" /></div>
+              <h3>A-box</h3>
+              <p>암웨이 판매자들을 위한 프로그램 유지보수 작업 하였습니다.(자동 결제 + GCM 푸시 모듈 FCM 교체)</p>
             </article>
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/별별인권체험관.png" alt="별별인권체험관 프로젝트 화면" /></div>
-              <div class="project-body">
-                <h3>별별인권체험관</h3>
-                <p>별별인권체험관 스탬프 투어 앱 API 서버 개발에 참여하였습니다.</p>
-              </div>
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/별별인권체험관.png" alt="별별인권체험관 프로젝트 화면" loading="lazy" /></div>
+              <h3>별별인권체험관</h3>
+              <p>별별인권체험관 스탬프 투어 앱 API 서버 개발에 참여하였습니다.</p>
             </article>
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/CrowdWatcher.png" alt="CrowdWatcher 대시보드 화면" /></div>
-              <div class="project-body">
-                <h3>군중제어 솔루션</h3>
-                <p>사내 솔루션인 군중제어솔루션[CrowdWatcher] 대시보드를 개발하였습니다.</p>
-              </div>
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/CrowdWatcher.png" alt="CrowdWatcher 대시보드 화면" loading="lazy" /></div>
+              <h3>군중제어 솔루션</h3>
+              <p>사내 솔루션인 군중제어솔루션[CrowdWatcher] 대시보드를 개발하였습니다.</p>
             </article>
-            <article class="card project-card">
-              <div class="project-thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카 돼지 열병 감시 시스템 대시보드 화면" /></div>
-              <div class="project-body">
-                <h3>ASF 아프리카 돼지 열병 감시 시스템</h3>
-                <p>국립생태원에서 수주받은 ASF 아프리카 돼지 열병 감시 시스템 대시보드를 개발하였습니다.</p>
-              </div>
+            <article class="project">
+              <div class="thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카 돼지 열병 감시 시스템 대시보드 화면" loading="lazy" /></div>
+              <h3>ASF 아프리카 돼지 열병 감시 시스템</h3>
+              <p>국립생태원에서 수주받은 ASF 아프리카 돼지 열병 감시 시스템 대시보드를 개발하였습니다.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="awards">
+      <section class="section alt" id="awards">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Awards</p>
-            <h2>대회/공모전</h2>
-          </div>
-          <div class="timeline">
-            <article class="card timeline-item">
-              <div class="timeline-year">2017</div>
-              <div>
-                <h3>단국대 집현전 해커톤 - 자유주제 장려상 수상</h3>
-                <p>노쇼 방지 요식업 솔루션</p>
-              </div>
-            </article>
-            <article class="card timeline-item">
-              <div class="timeline-year">2017</div>
-              <div>
-                <h3>대구소프트웨어고등학교 해커톤 동상 수상</h3>
-                <p>사감 피하기 게임 제작</p>
-              </div>
-            </article>
-            <article class="card timeline-item">
-              <div class="timeline-year">2026</div>
-              <div>
-                <h3>학교 포탈 취약점 발견으로 인한 가천 인재상 수상</h3>
-                <p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p>
-              </div>
-            </article>
-            <article class="card timeline-item">
-              <div class="timeline-year">2026</div>
-              <div>
-                <h3>교내 메이커톤 참여</h3>
-                <p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여하였습니다.</p>
-              </div>
-            </article>
-          </div>
+          <h2 class="sign" lang="en">Awards</h2>
+          <ol class="awards">
+            <li><time>2017</time><h3>단국대 집현전 해커톤 - 자유주제 장려상 수상</h3><p>노쇼 방지 요식업 솔루션</p></li>
+            <li><time>2017</time><h3>대구소프트웨어고등학교 해커톤 동상 수상</h3><p>사감 피하기 게임 제작</p></li>
+            <li><time>2026</time><h3>학교 포탈 취약점 발견으로 인한 가천 인재상 수상</h3><p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p></li>
+            <li><time>2026</time><h3>교내 메이커톤 참여</h3><p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여하였습니다.</p></li>
+            <li><time>2026</time><h3>현대자동차그룹 차량용 앱 개발 공모전 참가</h3><p>차량 데이터를 활용해 초보 운전자의 주행·주차 연습과 복습을 돕는 Pleos Connect 앱 ‘차근’의 프로토타입을 개발했습니다.</p></li>
+          </ol>
         </div>
       </section>
 
       <section class="section" id="certificates" hidden>
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Certificates</p>
-            <h2>자격증</h2>
-          </div>
-          <div class="cert-grid">
-            <article class="card cert-card"><h3>정보처리기능사</h3><span class="tag">취득</span></article>
-            <article class="card cert-card"><h3>컴퓨터활용능력 2급</h3><span class="tag">취득</span></article>
-            <article class="card cert-card"><h3>정보처리기사</h3><span class="tag">취득 예정(필기합격)</span></article>
-            <article class="card cert-card"><h3>SQLD</h3><span class="tag">취득 예정</span></article>
-            <article class="card cert-card"><h3>리눅스마스터</h3><span class="tag">취득 예정</span></article>
+          <h2 class="sign" lang="en">Certificates</h2>
+          <div class="certs">
+            <article class="cert"><h3>정보처리기능사</h3><span>취득</span></article>
+            <article class="cert"><h3>컴퓨터활용능력 2급</h3><span>취득</span></article>
+            <article class="cert"><h3>정보처리기사</h3><span>취득 예정(필기합격)</span></article>
+            <article class="cert"><h3>SQLD</h3><span>취득 예정</span></article>
+            <article class="cert"><h3>리눅스마스터</h3><span>취득 예정</span></article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="contact">
+      <section class="contact" id="contact">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Contact</p>
-            <h2>연락처</h2>
+          <h2 class="sign" lang="en">Contact</h2>
+          <div class="contact-rows">
+            <a href="tel:01053789514"><small>Phone</small><strong>010-5378-9514</strong></a>
+            <a href="mailto:yj951442@gmail.com"><small>Email</small><strong>yj951442@gmail.com</strong></a>
+            <a href="https://github.com/yjjyjjyjjyjj" target="_blank" rel="noreferrer"><small>GitHub</small><strong>github.com/yjjyjjyjjyjj</strong></a>
           </div>
-          <div class="contact-grid">
-            <article class="card contact-card">
-              <h3 class="contact-label">
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.61 2.62a2 2 0 0 1-.45 2.11L8 9.59a16 16 0 0 0 6.4 6.4l1.14-1.27a2 2 0 0 1 2.11-.45c.84.28 1.72.49 2.62.61A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                Phone
-              </h3>
-              <p class="contact-value"><a href="tel:01053789514">010-5378-9514</a></p>
-            </article>
-            <article class="card contact-card">
-              <h3 class="contact-label">
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                Email
-              </h3>
-              <p class="contact-value"><a href="mailto:yj951442@gmail.com">yj951442@gmail.com</a></p>
-            </article>
-            <article class="card contact-card">
-              <h3 class="contact-label">
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 18 4.77 5.07 5.07 0 0 0 17.91 1S16.73.65 14 2.48a13.38 13.38 0 0 0-8 0C3.27.65 2.09 1 2.09 1A5.07 5.07 0 0 0 2 4.77 5.44 5.44 0 0 0 .5 8.52c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 6 18.13V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                GitHub
-              </h3>
-              <p class="contact-value">
-                <a class="github-link" href="https://github.com/yjjyjjyjjyjj" target="_blank" rel="noreferrer">https://github.com/yjjyjjyjjyjj</a>
-              </p>
-            </article>
-          </div>
+          <footer class="foot"><span>© 2026. All rights reserved</span><a href="#intro">맨 위로</a></footer>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner"><span>© 2026. All rights reserved</span><a href="#intro">Back to top <span aria-hidden="true">↑</span></a></div>
-    </footer>
-
-    <script src="./script.js" defer></script>
+    <script src="./script.js?v=2" defer></script>
   </body>
 </html>
