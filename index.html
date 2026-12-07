@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>백엔드 개발자 전영준 | 포트폴리오</title>
     <meta name="description" content="백엔드 개발자 전영준의 포트폴리오. 웹 서비스, 영상 스트리밍, 솔루션 대시보드 개발 경험을 소개합니다." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yjjyjjyjjyjj.github.io/" />
+    <meta property="og:title" content="백엔드 개발자 전영준 | 포트폴리오" />
+    <meta property="og:description" content="웹 서비스, 영상 스트리밍, 솔루션 대시보드를 개발해 온 백엔드 개발자 전영준의 포트폴리오입니다." />
+    <meta property="og:image" content="https://yjjyjjyjjyjj.github.io/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="./styles.css?v=2" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -40,9 +50,9 @@
             <div>
               <p class="hello">안녕하세요.</p>
               <h1><small>저는 백엔드 개발자</small>전영준입니다.</h1>
-              <p class="lead">다양한 웹 서비스와 솔루션 개발을 경험하며, 새로운 경험을 두려워 하지 않습니다. 꾸준히 공부하고 발전하는 개발자가 되는 것이 목표입니다.</p>
+              <p class="lead">PHP, Spring 기반으로 5년간 웹 서비스와 NVIDIA DeepStream용 관제 대시보드를 개발했습니다. 지금은 가천대에서 공부하며 AI와 인프라를 깊게 파고 있습니다.</p>
             </div>
-            <div class="portrait"><img src="./main.jpg" alt="전영준 프로필 사진" width="1080" height="1440" fetchpriority="high" /></div>
+            <div class="portrait"><img src="./main.jpg?v=2" alt="전영준 프로필 사진" width="470" height="587" fetchpriority="high" /></div>
           </div>
 
           <div class="map">
@@ -68,9 +78,9 @@
                 <span class="chip"><img src="./assets/skills/codeigniter.svg" alt="" />CodeIgniter</span>
                 <span class="chip"><img src="./assets/skills/laravel.svg" alt="" />Laravel</span>
                 <span class="chip"><img src="./assets/skills/nodejs.svg" alt="" />Node.js</span>
-                <span class="chip"><img src="./assets/skills/java.svg" alt="" />JAVA</span>
+                <span class="chip"><img src="./assets/skills/java.svg" alt="" />Java</span>
+                <span class="chip"><img src="./assets/skills/kotlin.svg" alt="" />Kotlin</span>
                 <span class="chip"><img src="./assets/skills/spring.svg" alt="" />Spring</span>
-                <span class="chip"><img src="./assets/skills/mysql.svg" alt="" />MySQL</span>
                 <span class="chip"><img src="./assets/skills/shellscript.svg" alt="" />ShellScript</span>
                 <span class="chip"><img src="./assets/skills/html5.svg" alt="" />HTML</span>
                 <span class="chip"><img src="./assets/skills/css3.svg" alt="" />CSS</span>
@@ -79,12 +89,24 @@
               </div>
             </div>
             <div>
-              <h3 lang="en">Tools</h3>
+              <h3 lang="en">Database</h3>
               <div class="chips">
-                <span class="chip"><img src="./assets/skills/intellij.svg" alt="" />IntelliJ</span>
-                <span class="chip"><img src="./assets/skills/vscode.svg" alt="" />vsCode</span>
+                <span class="chip"><img src="./assets/skills/mysql.svg" alt="" />MySQL</span>
+                <span class="chip"><img src="./assets/skills/mssql.svg" alt="" />MSSQL</span>
+                <span class="chip"><img src="./assets/skills/postgresql.svg" alt="" />PostgreSQL</span>
+                <span class="chip"><img src="./assets/skills/oracle.svg" alt="" />Oracle</span>
+              </div>
+            </div>
+            <div class="wide">
+              <h3 lang="en">Infra / DevOps</h3>
+              <div class="chips">
+                <span class="chip"><img src="./assets/skills/docker.svg" alt="" />Docker</span>
+                <span class="chip"><img src="./assets/skills/nginx.svg" alt="" />Nginx</span>
+                <span class="chip"><img src="./assets/skills/apache.svg" alt="" />Apache</span>
+                <span class="chip"><img src="./assets/skills/aws.svg" alt="" />AWS</span>
+                <span class="chip"><img src="./assets/skills/cloudflare.svg" alt="" />Cloudflare Tunnel</span>
                 <span class="chip"><img src="./assets/skills/git.svg" alt="" />Git</span>
-                <span class="chip"><img src="./assets/skills/svn.svg" alt="" />SVN</span>
+                <span class="chip"><img src="./assets/skills/githubactions.svg" alt="" />GitHub Actions</span>
               </div>
             </div>
           </div>
@@ -98,32 +120,38 @@
             <article class="project">
               <div class="thumb"><img src="./assets/portfolio/maechulup.png" alt="매출업 서비스 화면" loading="lazy" /></div>
               <h3>매출업</h3>
-              <p>소상공인을 위한 어플입니다. 업체 홍보 자료를 작성하여 저장된 주소록으로 문자메시지 전송하는 솔루션을 개발했습니다.</p>
+              <p>소상공인이 업체 홍보 자료를 작성해 저장된 주소록으로 문자를 보내는 앱입니다. 홍보 자료 작성부터 발송까지의 솔루션을 개발했고, 대량 발송은 Android 메시지 앱을 통해 처리했습니다.</p>
+              <ul class="tags"><li>Android</li><li>SMS 대량 발송</li></ul>
             </article>
             <article class="project">
               <div class="thumb"><img src="./assets/portfolio/purun-broadcast.png" alt="푸른방송 홈페이지 화면" loading="lazy" /></div>
               <h3>푸른방송</h3>
-              <p>대구 지역 케이블TV 푸른방송 홈페이지 리뉴얼 작업을 하였습니다.</p>
+              <p>대구 지역 케이블TV 푸른방송의 홈페이지를 리뉴얼했습니다. 기존 ASP로 만든 사이트를 CodeIgniter 프레임워크 기반으로 새로 구축했습니다.</p>
+              <ul class="tags"><li>PHP</li><li>CodeIgniter</li><li>ASP 이전</li></ul>
             </article>
             <article class="project">
               <div class="thumb"><img src="./assets/portfolio/a-box.png" alt="A-box 프로그램 화면" loading="lazy" /></div>
               <h3>A-box</h3>
-              <p>암웨이 판매자들을 위한 프로그램 유지보수 작업 하였습니다.(자동 결제 + GCM 푸시 모듈 FCM 교체)</p>
+              <p>암웨이 판매자들을 위한 프로그램을 유지보수했습니다. 정기 결제는 빌링키를 테이블에 저장하고 cron이 정해진 주기마다 결제를 실행하도록 구현했고, GCM 서비스 종료에 맞춰 푸시 모듈을 FCM으로 교체했습니다.</p>
+              <ul class="tags"><li>빌링키 정기 결제</li><li>cron</li><li>FCM</li></ul>
             </article>
             <article class="project">
               <div class="thumb"><img src="./assets/portfolio/별별인권체험관.png" alt="별별인권체험관 프로젝트 화면" loading="lazy" /></div>
               <h3>별별인권체험관</h3>
-              <p>별별인권체험관 스탬프 투어 앱 API 서버 개발에 참여하였습니다.</p>
+              <p>별별인권체험관 스탬프 투어 앱의 API 서버 전체 개발에 참여했습니다.</p>
+              <ul class="tags"><li>API 서버</li></ul>
             </article>
             <article class="project">
               <div class="thumb"><img src="./assets/portfolio/CrowdWatcher.png" alt="CrowdWatcher 대시보드 화면" loading="lazy" /></div>
-              <h3>군중제어 솔루션</h3>
-              <p>사내 솔루션인 군중제어솔루션[CrowdWatcher] 대시보드를 개발하였습니다.</p>
+              <h3>군중제어 솔루션 CrowdWatcher</h3>
+              <p>사내 군중제어 솔루션의 서버, API, 대시보드를 개발했습니다. NVIDIA DeepStream 탐지 환경을 설정하고, 분석 결과를 MySQL에 bulk insert한 뒤 대시보드가 웹소켓으로 주기마다 최근 분석 결과를 받아 오도록 구현했습니다.</p>
+              <ul class="tags"><li>DeepStream</li><li>MySQL</li><li>WebSocket</li></ul>
             </article>
             <article class="project">
-              <div class="thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카 돼지 열병 감시 시스템 대시보드 화면" loading="lazy" /></div>
-              <h3>ASF 아프리카 돼지 열병 감시 시스템</h3>
-              <p>국립생태원에서 수주받은 ASF 아프리카 돼지 열병 감시 시스템 대시보드를 개발하였습니다.</p>
+              <div class="thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카돼지열병 감시 시스템 대시보드 화면" loading="lazy" /></div>
+              <h3>ASF 아프리카돼지열병 감시 시스템</h3>
+              <p>국립생태원에서 수주한 감시 시스템의 대시보드를 개발했습니다. CrowdWatcher와 같은 DeepStream 기반으로, CCTV로 야생 동물을 실시간 감지하고 트랩 카메라에 찍힌 야생 동물을 탐지해 종을 판별합니다.</p>
+              <ul class="tags"><li>DeepStream</li><li>CCTV 실시간 감지</li><li>종 판별</li></ul>
             </article>
           </div>
         </div>
@@ -131,13 +159,13 @@
 
       <section class="section alt" id="awards">
         <div class="wrap">
-          <h2 class="sign" lang="en">Awards</h2>
+          <h2 class="sign" lang="en">Awards &amp; Activities</h2>
           <ol class="awards">
             <li><time>2017</time><h3>단국대 집현전 해커톤 - 자유주제 장려상 수상</h3><p>노쇼 방지 요식업 솔루션</p></li>
             <li><time>2017</time><h3>대구소프트웨어고등학교 해커톤 동상 수상</h3><p>사감 피하기 게임 제작</p></li>
-            <li><time>2026</time><h3>학교 포탈 취약점 발견으로 인한 가천 인재상 수상</h3><p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p></li>
-            <li><time>2026</time><h3>교내 메이커톤 참여</h3><p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여하였습니다.</p></li>
-            <li><time>2026</time><h3>현대자동차그룹 차량용 앱 개발 공모전 참가</h3><p>차량 데이터를 활용해 초보 운전자의 주행·주차 연습과 복습을 돕는 Pleos Connect 앱 ‘차근’의 프로토타입을 개발했습니다.</p></li>
+            <li><time>2026</time><h3>학교 포털 취약점 발견으로 인한 가천 인재상 수상</h3><p>교내 시스템 취약점 제보를 통해 안전한 서비스 운영에 기여했습니다.</p></li>
+            <li><time>2026</time><h3>교내 메이커톤 참여</h3><p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여했습니다.</p><p class="links"><a href="https://github.com/yjjyjjyjjyjj/smart-tray-app" target="_blank" rel="noreferrer" aria-label="아마따 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a><a href="https://github.com/yjjyjjyjjyjj/smart-tray-arduino" target="_blank" rel="noreferrer" aria-label="아마따 Arduino GitHub 저장소">Arduino<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
+            <li><time>2026</time><h3>현대자동차그룹 차량용 앱 개발 공모전 참가</h3><p>차량 데이터를 활용해 초보 운전자의 주행·주차 연습과 복습을 돕는 Pleos Connect 앱 ‘차근’의 프로토타입을 개발했습니다.</p><p class="links"><a href="https://github.com/Specters-of-the-Middle-Way/chageun" target="_blank" rel="noreferrer" aria-label="차근 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
           </ol>
         </div>
       </section>
@@ -159,7 +187,6 @@
         <div class="wrap">
           <h2 class="sign" lang="en">Contact</h2>
           <div class="contact-rows">
-            <a href="tel:01053789514"><small>Phone</small><strong>010-5378-9514</strong></a>
             <a href="mailto:yj951442@gmail.com"><small>Email</small><strong>yj951442@gmail.com</strong></a>
             <a href="https://github.com/yjjyjjyjjyjj" target="_blank" rel="noreferrer"><small>GitHub</small><strong>github.com/yjjyjjyjjyjj</strong></a>
           </div>
