@@ -1,0 +1,62 @@
+# Builds resume.pdf from the current site and deploys the site and the PDF together.
+# Needs Settings > Pages > Source set to "GitHub Actions".
+name: Deploy site with resume PDF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Korean fonts (fallback if the web font fails to load)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Build resume PDF from the site
+        run: |
+          python3 -m http.server 8000 > /dev/null 2>&1 &
+          sleep 1
+          node scripts/build-resume-pdf.mjs http://localhost:8000/resume.html resume.pdf
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ --exclude .git --exclude .github --exclude scripts --exclude node_modules --exclude _site --exclude .gitignore
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

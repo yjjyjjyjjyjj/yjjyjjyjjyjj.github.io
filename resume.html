@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>전영준 이력서</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      /* A4 résumé. Every value on this page is read from index.html when it opens,
+         so the PDF built from it always matches the site. */
+      @page { size: A4; margin: 15mm 15mm 16mm; }
+      :root { --ink: #1a1f2b; --muted: #687082; --rule: #dadee5; --soft: #f2f4f7; --line: #1e5bd8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); font-family: "Pretendard Variable", Pretendard, "Noto Sans CJK KR", "Malgun Gothic", sans-serif; font-size: 12.5px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { color: inherit; text-decoration: none; }
+      h1, h2, h3, p { margin: 0; }
+      .paper { width: 180mm; margin: 0 auto; }
+      @media screen {
+        body { background: #e9ecf1; padding: 32px 0; }
+        .paper { background: #fff; padding: 15mm; width: 210mm; min-height: 297mm; box-shadow: 0 2px 12px rgba(26, 31, 43, .12); }
+      }
+
+      header { display: grid; grid-template-columns: 26mm 1fr; gap: 7mm; align-items: center; padding-bottom: 6mm; border-bottom: 3px solid var(--line); }
+      .photo { position: relative; width: 26mm; height: 26mm; border-radius: 50%; overflow: hidden; background: var(--soft); }
+      .photo img { position: absolute; width: 117.5%; left: -7.5%; top: -12.5%; }
+      header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+      header h1 small { margin-left: 8px; font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+      .contacts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; list-style: none; padding: 0; font-size: 12px; }
+      .contacts b { margin-right: 6px; color: var(--muted); font-weight: 600; }
+
+      section { margin-top: 7mm; }
+      section h2 { font-size: 15px; font-weight: 750; padding-bottom: 5px; margin-bottom: 9px; border-bottom: 1px solid var(--ink); break-after: avoid; }
+      .rows { display: grid; gap: 5px; }
+      .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; break-inside: avoid; }
+      .row strong { font-weight: 700; }
+      .row .note { color: var(--muted); }
+      .row time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .skills .row { grid-template-columns: 38mm 1fr; }
+      .skills .row strong { white-space: nowrap; }
+      .skills .main { font-weight: 700; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th { background: var(--soft); text-align: left; font-weight: 700; }
+      th, td { padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+      thead th { border-top: 1px solid var(--rule); }
+      tr { break-inside: avoid; }
+      td:first-child { font-weight: 700; }
+      td.role, td.tech { color: var(--ink); }
+      td.tech { font-size: 11.5px; }
+
+      .awards { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+      .awards li { display: grid; grid-template-columns: 12mm 1fr; break-inside: avoid; }
+      .awards time { color: var(--line); font-weight: 700; }
+      .awards p { color: var(--muted); }
+      .awards .links { color: var(--ink); font-size: 11.5px; }
+      .awards .links a { text-decoration: underline; text-underline-offset: 2px; }
+
+      .error { padding: 24px; color: #b42318; }
+    </style>
+  </head>
+  <body>
+    <main class="paper" id="resume"></main>
+    <script>
+      const SITE = "https://yjjyjjyjjyjj.github.io/";
+      const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+      // text of an element without the screen-reader-only parts
+      const visibleText = (el) => {
+        const c = el.cloneNode(true);
+        c.querySelectorAll(".sr-only").forEach((n) => n.remove());
+        return text(c);
+      };
+      const shortUrl = (href) => href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+      async function build() {
+        const res = await fetch("./index.html", { cache: "no-store" });
+        if (!res.ok) throw new Error("index.html " + res.status);
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+
+        const h1 = doc.querySelector(".hero h1");
+        const photo = doc.querySelector(".portrait img");
+        const contacts = [...doc.querySelectorAll(".contact-rows a")]
+          .filter((a) => !a.hasAttribute("download"))
+          .map((a) => ({ label: text(a.querySelector("small")), value: text(a.querySelector("strong")), href: a.getAttribute("href") }));
+        contacts.push({ label: "Portfolio", value: shortUrl(SITE), href: SITE });
+
+        // career line: stations with a role are jobs, the rest is education; newest first
+        const stations = [...doc.querySelectorAll(".stations .station")].map((li) => {
+          const role = li.querySelector(".role");
+          const lines = role ? role.innerHTML.split(/<br\s*\/?>/i).map((h) => text(Object.assign(document.createElement("div"), { innerHTML: h }))) : [];
+          return { name: text(li.querySelector("strong")), role: lines[0] || "", note: lines.slice(1).join(" "), time: text(li.querySelector("time")) };
+        }).reverse();
+        const jobs = stations.filter((s) => s.role);
+        const schools = stations.filter((s) => !s.role);
+
+        const skills = [...doc.querySelectorAll(".skill-cols > div")].map((g) => ({
+          title: text(g.querySelector("h3")),
+          chips: [...g.querySelectorAll(".chip")].map((c) => ({ name: visibleText(c), main: c.classList.contains("main") })),
+        }));
+
+        const projects = [...doc.querySelectorAll(".project")].map((p) => ({
+          name: text(p.querySelector("h3")),
+          desc: text(p.querySelector("p")),
+          role: p.dataset.role || "",
+          tech: [...p.querySelectorAll(".tags li")].map(text),
+        }));
+
+        const awards = [...doc.querySelectorAll(".awards > li")].map((li) => ({
+          time: text(li.querySelector("time")),
+          title: text(li.querySelector("h3")),
+          desc: text(li.querySelector("p:not(.links)")),
+          links: [...li.querySelectorAll(".links a")].map((a) => ({ label: a.getAttribute("aria-label") || text(a), href: a.getAttribute("href") })),
+        }));
+
+        const html = `
+          <header>
+            <div class="photo"><img src="${esc(photo?.getAttribute("src"))}" alt="" /></div>
+            <div>
+              <h1>${esc(h1?.dataset.name)}<small>${esc(h1?.dataset.title)}</small></h1>
+              <ul class="contacts">${contacts.map((c) => `<li><b>${esc(c.label)}</b><a href="${esc(c.href)}">${esc(c.value)}</a></li>`).join("")}</ul>
+            </div>
+          </header>
+
+          <section><h2>자기소개</h2><p>${esc(text(doc.querySelector(".hero .lead")))}</p></section>
+
+          <section><h2>경력</h2><div class="rows">${jobs.map((j) => `
+            <div class="row"><div><strong>${esc(j.name)}</strong> · ${esc(j.role)}${j.note ? ` <span class="note">(${esc(j.note)})</span>` : ""}</div><time>${esc(j.time)}</time></div>`).join("")}
+          </div></section>
+
+          <section><h2>학력</h2><div class="rows">${schools.map((s) => `
+            <div class="row"><strong>${esc(s.name)}</strong><time>${esc(s.time)}</time></div>`).join("")}
+          </div></section>
+
+          <section class="skills"><h2>주요 기술</h2><div class="rows">${skills.map((g) => `
+            <div class="row"><strong>${esc(g.title)}</strong><div>${g.chips.map((c) => `<span class="${c.main ? "main" : ""}">${esc(c.name)}</span>`).join(" · ")}</div></div>`).join("")}
+          </div></section>
+
+          <section><h2>프로젝트 소개</h2>
+            <table>
+              <colgroup><col style="width:19%" /><col style="width:47%" /><col style="width:14%" /><col style="width:20%" /></colgroup>
+              <thead><tr><th>프로젝트</th><th>소개</th><th>역할</th><th>핵심 기술</th></tr></thead>
+              <tbody>${projects.map((p) => `
+                <tr><td>${esc(p.name)}</td><td>${esc(p.desc)}</td><td class="role">${esc(p.role)}</td><td class="tech">${p.tech.map(esc).join(" · ")}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </section>
+
+          <section><h2>수상 및 활동</h2><ul class="awards">${awards.map((a) => `
+            <li><time>${esc(a.time)}</time><div><strong>${esc(a.title)}</strong><p>${esc(a.desc)}</p>${a.links.length ? `<p class="links">${a.links.map((l) => `<a href="${esc(l.href)}">${esc(shortUrl(l.href))}</a>`).join(" · ")}</p>` : ""}</div></li>`).join("")}
+          </ul></section>`;
+
+        document.getElementById("resume").innerHTML = html;
+        await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
+        await document.fonts.ready;
+        document.body.dataset.ready = "1";
+      }
+
+      build().catch((err) => {
+        console.error(err);
+        document.getElementById("resume").innerHTML = `<p class="error">이력서를 만들지 못했습니다: ${esc(err.message)}</p>`;
+        document.body.dataset.ready = "error";
+      });
+    </script>
+  </body>
+</html>
