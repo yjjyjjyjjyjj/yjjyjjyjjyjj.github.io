@@ -35,20 +35,22 @@
       .rows { display: grid; gap: 5px; }
       .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; break-inside: avoid; }
       .row strong { font-weight: 700; }
-      .row .note { color: var(--muted); }
+      .row sup { margin-left: 1px; color: var(--line); font-size: 9px; font-weight: 700; }
+      .notes { list-style: none; margin: 7px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--rule); color: var(--muted); font-size: 11px; }
+      .notes sup { margin-right: 3px; color: var(--line); font-weight: 700; }
       .row time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .skills .row { grid-template-columns: 38mm 1fr; }
       .skills .row strong { white-space: nowrap; }
       .skills .main { font-weight: 700; }
 
-      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 11.5px; line-height: 1.6; }
       th { background: var(--soft); text-align: left; font-weight: 700; }
       th, td { padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
       thead th { border-top: 1px solid var(--rule); }
       tr { break-inside: avoid; }
       td:first-child { font-weight: 700; }
       td.role, td.tech { color: var(--ink); }
-      td.tech { font-size: 11.5px; }
+      td.tech { font-size: 11px; }
 
       .awards { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
       .awards li { display: grid; grid-template-columns: 12mm 1fr; break-inside: avoid; }
@@ -94,6 +96,9 @@
         }).reverse();
         const jobs = stations.filter((s) => s.role);
         const schools = stations.filter((s) => !s.role);
+        // extra lines under a role become numbered footnotes below the career list
+        const jobNotes = [];
+        jobs.forEach((j) => { if (j.note) j.mark = jobNotes.push(j.note); });
 
         const skills = [...doc.querySelectorAll(".skill-cols > div")].map((g) => ({
           title: text(g.querySelector("h3")),
@@ -126,8 +131,8 @@
           <section><h2>자기소개</h2><p>${esc(text(doc.querySelector(".hero .lead")))}</p></section>
 
           <section><h2>경력</h2><div class="rows">${jobs.map((j) => `
-            <div class="row"><div><strong>${esc(j.name)}</strong> · ${esc(j.role)}${j.note ? ` <span class="note">(${esc(j.note)})</span>` : ""}</div><time>${esc(j.time)}</time></div>`).join("")}
-          </div></section>
+            <div class="row"><div><strong>${esc(j.name)}</strong> · ${esc(j.role)}${j.mark ? `<sup>${j.mark}</sup>` : ""}</div><time>${esc(j.time)}</time></div>`).join("")}
+          </div>${jobNotes.length ? `<ol class="notes">${jobNotes.map((n, i) => `<li><sup>${i + 1}</sup>${esc(n)}</li>`).join("")}</ol>` : ""}</section>
 
           <section><h2>학력</h2><div class="rows">${schools.map((s) => `
             <div class="row"><strong>${esc(s.name)}</strong><time>${esc(s.time)}</time></div>`).join("")}
@@ -139,8 +144,8 @@
 
           <section><h2>프로젝트 소개</h2>
             <table>
-              <colgroup><col style="width:19%" /><col style="width:47%" /><col style="width:14%" /><col style="width:20%" /></colgroup>
-              <thead><tr><th>프로젝트</th><th>소개</th><th>역할</th><th>핵심 기술</th></tr></thead>
+              <colgroup><col style="width:17%" /><col style="width:53%" /><col style="width:12%" /><col style="width:18%" /></colgroup>
+              <thead><tr><th>프로젝트명</th><th>소개</th><th>역할</th><th>핵심 기술</th></tr></thead>
               <tbody>${projects.map((p) => `
                 <tr><td>${esc(p.name)}</td><td>${esc(p.desc)}</td><td class="role">${esc(p.role)}</td><td class="tech">${p.tech.map(esc).join(" · ")}</td></tr>`).join("")}
               </tbody>

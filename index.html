@@ -50,7 +50,7 @@
             <div>
               <p class="hello">안녕하세요.</p>
               <h1 data-name="전영준" data-title="백엔드 개발자"><small>저는 백엔드 개발자</small>전영준입니다.</h1>
-              <p class="lead">PHP, Spring 기반으로 5년간 웹 서비스와 NVIDIA DeepStream용 관제 대시보드를 개발했습니다. 지금은 가천대에서 공부하며 AI와 인프라를 깊게 파고 있습니다.</p>
+              <p class="lead">PHP, Spring 기반으로 5년간 웹 서비스와 NVIDIA DeepStream용 관제 대시보드를 개발했습니다. 현재 가천대학교에서 컴퓨터 공학 학부 과정을 진행 중입니다. 이론에 기반한 기술적 전문성을 발전시키기 위해 학업에 정진 중에 있으며, 특히 인공지능과 인프라에 대해 깊은 관심을 가지고 있습니다.</p>
               <a class="resume-cta" href="./resume.pdf" download="전영준_이력서.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>이력서 PDF 다운로드</a>
             </div>
             <div class="portrait"><img src="./main.jpg?v=2" alt="전영준 프로필 사진" width="470" height="587" fetchpriority="high" /></div>
@@ -59,9 +59,9 @@
           <div class="map">
             <h2>약력</h2>
             <ol class="stations">
-              <li class="station"><strong>대구소프트웨어고등학교 졸업</strong><time>2019</time></li>
+              <li class="station"><strong>대구소프트웨어마이스터고등학교 졸업</strong><time>2019.02</time></li>
               <li class="station"><strong>푸른들소프트</strong><span class="role">BackEnd &amp; Mobile 개발자<br />고교 재학 중 조기 취업</span><time>2018.12 ~ 2020.02</time></li>
-              <li class="station"><strong>SPHERE AX</strong><span class="role">BackEnd &amp; Mobile 개발자</span><time>2020.03 ~ 2024.03</time></li>
+              <li class="station"><strong>(주)스피어에이엑스</strong><span class="role">BackEnd &amp; Mobile 개발자</span><time>2020.03 ~ 2024.03</time></li>
               <li class="station now"><strong>가천대학교 재학중(3학년)</strong><time>2024.03 ~</time></li>
             </ol>
           </div>
@@ -122,37 +122,37 @@
             <article class="project" data-role="솔루션 개발">
               <div class="thumb"><img src="./assets/portfolio/maechulup.png" alt="매출업 서비스 화면" loading="lazy" /></div>
               <h3>매출업</h3>
-              <p>소상공인이 업체 홍보 자료를 작성해 저장된 주소록으로 문자를 보내는 앱입니다. 홍보 자료 작성부터 발송까지의 솔루션을 개발했고, 대량 발송은 Android 메시지 앱을 통해 처리했습니다.</p>
+              <p>홍보 수단이 마땅치 않은 소상공인이 단골 고객에게 직접 소식을 전할 수 있도록 만든 앱입니다. 별도의 외부 문자 발송 서비스 없이도 많은 고객에게 한 번에 문자를 보내야 하는 것이 과제였습니다. 그래서 홍보 자료 작성부터 발송까지 한 흐름으로 묶고, 대량 발송은 Android 메시지 앱을 통해 처리하도록 설계했습니다.</p>
               <ul class="tags"><li>Android</li><li>SMS 대량 발송</li></ul>
             </article>
             <article class="project" data-role="홈페이지 리뉴얼">
               <div class="thumb"><img src="./assets/portfolio/purun-broadcast.png" alt="푸른방송 홈페이지 화면" loading="lazy" /></div>
               <h3>푸른방송</h3>
-              <p>대구 지역 케이블TV 푸른방송의 홈페이지를 리뉴얼했습니다. 기존 ASP로 만든 사이트를 CodeIgniter 프레임워크 기반으로 새로 구축했습니다.</p>
+              <p>대구 지역 케이블TV 푸른방송의 홈페이지 리뉴얼 프로젝트입니다. 오래된 ASP 기반 사이트라 유지보수와 기능 추가가 어려웠던 것이 과제였고, CodeIgniter 프레임워크 기반으로 새로 구축해 관리가 쉬운 구조로 바꿨습니다.</p>
               <ul class="tags"><li>PHP</li><li>CodeIgniter</li><li>ASP 이전</li></ul>
             </article>
             <article class="project" data-role="유지보수">
               <div class="thumb"><img src="./assets/portfolio/a-box.png" alt="A-box 프로그램 화면" loading="lazy" /></div>
               <h3>A-box</h3>
-              <p>암웨이 판매자들을 위한 프로그램을 유지보수했습니다. 정기 결제는 빌링키를 테이블에 저장하고 cron이 정해진 주기마다 결제를 실행하도록 구현했고, GCM 서비스 종료에 맞춰 푸시 모듈을 FCM으로 교체했습니다.</p>
+              <p>암웨이 판매자들이 사용하는 업무 프로그램의 유지보수를 맡았습니다. 정기 결제를 사람 손을 거치지 않고 안정적으로 처리해야 했고, 그 와중에 GCM 서비스 종료로 푸시 알림이 끊길 상황이었습니다. 빌링키를 저장해 cron이 주기마다 결제를 실행하도록 자동화했고, 푸시 모듈을 FCM으로 교체해 푸시 알림이 중단되지 않도록 대응했습니다.</p>
               <ul class="tags"><li>빌링키 정기 결제</li><li>cron</li><li>FCM</li></ul>
             </article>
             <article class="project" data-role="API 서버 개발">
               <div class="thumb"><img src="./assets/portfolio/별별인권체험관.png" alt="별별인권체험관 프로젝트 화면" loading="lazy" /></div>
               <h3>별별인권체험관</h3>
-              <p>별별인권체험관 스탬프 투어 앱의 API 서버 전체 개발에 참여했습니다. 서버는 CodeIgniter로 개발했고, 스탬프는 QR 코드로 인증합니다.</p>
+              <p>체험관 방문객이 전시를 돌며 스탬프를 모으는 투어 앱의 API 서버 프로젝트입니다. 방문객이 실제로 그 장소에 왔는지를 간단하고 확실하게 확인하는 것이 과제였고, 장소마다 QR 코드를 두어 스탬프를 인증하는 방식으로 풀었습니다. 서버는 CodeIgniter로 전체 개발에 참여했습니다.</p>
               <ul class="tags"><li>PHP</li><li>CodeIgniter</li><li>QR 인증</li></ul>
             </article>
             <article class="project" data-role="서버·API·대시보드 개발">
               <div class="thumb"><img src="./assets/portfolio/CrowdWatcher.png" alt="CrowdWatcher 대시보드 화면" loading="lazy" /></div>
               <h3>군중제어 솔루션 CrowdWatcher</h3>
-              <p>사내 군중제어 솔루션의 서버, API, 대시보드를 개발했습니다. NVIDIA DeepStream 탐지 환경을 설정하고, 분석 결과를 MySQL에 bulk insert한 뒤 대시보드가 웹소켓으로 주기마다 최근 분석 결과를 받아 오도록 구현했습니다. CCTV 관제 화면은 RTSP 영상을 WebRTC로 변환해 브라우저에서 실시간 재생하도록 구현했습니다.</p>
+              <p>많은 인파로 인해 꾸준히 밀집 사고 우려가 있는 현장을 위해 CCTV 영상으로 많은 인파를 실시간 분석하고, 일정 수치의 인파가 몰렸을 때 관제 담당자에게 안내하여 주는 사내 솔루션입니다. 끊임없이 쏟아지는 탐지 결과를 지연 없이 저장하고 보여주는 것, 그리고 브라우저에서 바로 재생할 수 없는 RTSP 영상을 관제 화면에 띄우는 것이 과제였습니다. NVIDIA DeepStream으로 탐지 환경을 구성하고, 분석 결과는 MySQL bulk insert로 저장해 웹소켓으로 대시보드에 주기적으로 전달했으며, RTSP 영상은 WebRTC로 변환해 브라우저에서 실시간 재생되도록 했습니다.</p>
               <ul class="tags"><li>DeepStream</li><li>MySQL</li><li>WebSocket</li><li>WebRTC</li><li>RTSP</li></ul>
             </article>
             <article class="project" data-role="대시보드 개발">
               <div class="thumb"><img src="./assets/portfolio/ASF.png" alt="ASF 아프리카돼지열병 감시 시스템 대시보드 화면" loading="lazy" /></div>
               <h3>ASF 아프리카돼지열병 감시 시스템</h3>
-              <p>국립생태원에서 수주한 감시 시스템의 대시보드를 개발했습니다. CrowdWatcher와 같은 DeepStream 기반으로, CCTV로 야생 동물을 실시간 감지하고 트랩 카메라에 찍힌 야생 동물을 탐지해 종을 판별합니다.</p>
+              <p>국립생태원이 아프리카돼지열병을 옮길 수 있는 야생 동물의 이동을 감시하기 위해 수주한 시스템의 대시보드를 개발했습니다. 넓은 지역에 흩어진 CCTV와 트랩 카메라의 탐지 결과를 한 화면에서 파악할 수 있어야 했습니다. 그래서 CrowdWatcher에서 쓴 DeepStream 기반 구조를 활용해, 실시간 CCTV 감지와 트랩 카메라 사진의 야생 동물 종 판별 결과를 대시보드에 모았습니다.</p>
               <ul class="tags"><li>DeepStream</li><li>CCTV 실시간 감지</li><li>종 판별</li></ul>
             </article>
           </div>
@@ -163,11 +163,11 @@
         <div class="wrap">
           <h2 class="sign" lang="en">Awards &amp; Activities</h2>
           <ol class="awards">
+            <li><time>2026</time><h3>학교 포털 취약점 발견으로 인한 가천 인재상 수상</h3><p>AI가 취약점을 자동으로 찾아내고 악용하는 속도가 빨라지면서, 인증 단계의 작은 허점 하나가 대규모 개인정보 유출로 이어질 수 있는 시대가 됐습니다. 학생들의 개인정보가 모여 있는 학교 포털에서 비밀번호 없이 ID만으로 로그인되는 인증 취약점을 발견해 학교에 제보했고, 같은 기업의 통합 로그인 솔루션을 사용하는 모든 학교에서 수정 조치가 이루어졌습니다. 보안을 개발의 기본값으로 생각하게 된 계기입니다.</p></li>
+            <li><time>2026</time><h3>현대자동차그룹 차량용 앱 개발 공모전 참가</h3><p>차량 데이터를 활용해 초보 운전자의 주행·주차 연습과 복습을 돕는 Pleos Connect 앱 ‘차근’의 프로토타입 제작에 팀으로 참여했습니다. 초보 운전자의 실제 사용 맥락을 중심으로 차량용 앱의 UX를 깊이 있게 리서치하며, 자동차 전장 산업을 사용자 관점에서 이해할 수 있었던 기회였습니다.</p><p class="links"><a href="https://github.com/Specters-of-the-Middle-Way/chageun" target="_blank" rel="noreferrer" aria-label="차근 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
+            <li><time>2026</time><h3>가천대학교 주최 메이커톤 참가</h3><p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여했습니다.</p><p class="links"><a href="https://github.com/yjjyjjyjjyjj/smart-tray-app" target="_blank" rel="noreferrer" aria-label="아마따 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a><a href="https://github.com/yjjyjjyjjyjj/smart-tray-arduino" target="_blank" rel="noreferrer" aria-label="아마따 Arduino GitHub 저장소">Arduino<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
+            <li><time>2017</time><h3>대구소프트웨어마이스터고등학교 해커톤 동상 수상</h3><p>교내 학우 구성원들의 공감대를 이끌어내어 바이럴을 유도할 목적으로, 구성원 공동의 관심사인 기숙사를 배경으로 한 어드벤처 게임 ‘기숙사 어드벤쳐: THE DGSW’를 기획·제작했으며, 의도한 반응을 이끌어낼 수 있었습니다.</p></li>
             <li><time>2017</time><h3>단국대 집현전 해커톤 - 자유주제 장려상 수상</h3><p>노쇼 방지 요식업 솔루션</p></li>
-            <li><time>2017</time><h3>대구소프트웨어고등학교 해커톤 동상 수상</h3><p>사감 피하기 게임 제작</p></li>
-            <li><time>2026</time><h3>학교 포털 취약점 발견으로 인한 가천 인재상 수상</h3><p>학교 포털에서 비밀번호 없이 ID만으로 로그인되는 인증 취약점을 발견해 제보했습니다.</p></li>
-            <li><time>2026</time><h3>교내 메이커톤 참여</h3><p>소지품 분실 예방 알림 솔루션 '아마따'의 모바일 앱 및 Arduino 장치 소프트웨어 개발에 참여했습니다.</p><p class="links"><a href="https://github.com/yjjyjjyjjyjj/smart-tray-app" target="_blank" rel="noreferrer" aria-label="아마따 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a><a href="https://github.com/yjjyjjyjjyjj/smart-tray-arduino" target="_blank" rel="noreferrer" aria-label="아마따 Arduino GitHub 저장소">Arduino<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
-            <li><time>2026</time><h3>현대자동차그룹 차량용 앱 개발 공모전 참가</h3><p>차량 데이터를 활용해 초보 운전자의 주행·주차 연습과 복습을 돕는 Pleos Connect 앱 ‘차근’의 프로토타입 앱 제작에 팀으로 참여했습니다.</p><p class="links"><a href="https://github.com/Specters-of-the-Middle-Way/chageun" target="_blank" rel="noreferrer" aria-label="차근 앱 GitHub 저장소">앱<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg></a></p></li>
           </ol>
         </div>
       </section>
