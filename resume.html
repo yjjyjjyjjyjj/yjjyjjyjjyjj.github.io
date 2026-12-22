@@ -107,9 +107,9 @@
 
         const projects = [...doc.querySelectorAll(".project")].map((p) => ({
           name: text(p.querySelector("h3")),
-          desc: [...p.querySelectorAll("dd")].map(text).join(" "),
+          desc: [...p.querySelectorAll("dd:not(.tech)")].map(text).join(" "),
           role: text(p.querySelector(".role")),
-          tech: [...p.querySelectorAll(".tags li")].map(text),
+          tech: text(p.querySelector(".tech")).split(", "),
         }));
 
         const awards = [...doc.querySelectorAll(".awards > li")].map((li) => ({

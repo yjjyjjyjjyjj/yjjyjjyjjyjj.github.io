@@ -16,7 +16,7 @@
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="./styles.css?v=12" />
+    <link rel="stylesheet" href="./styles.css?v=13" />
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -118,8 +118,8 @@
                   <dt>배경</dt><dd>많은 인파로 인해 꾸준히 밀집 사고 우려가 있는 현장을 위해 CCTV 영상으로 많은 인파를 실시간 분석하고, 일정 수치의 인파가 몰렸을 때 관제 담당자에게 안내하여 주는 사내 솔루션입니다.</dd>
                   <dt>과제</dt><dd>끊임없이 쏟아지는 탐지 결과를 지연 없이 저장하고 보여주는 것, 그리고 브라우저에서 바로 재생할 수 없는 RTSP 영상을 관제 화면에 띄우는 것이 과제였습니다.</dd>
                   <dt>해결</dt><dd>NVIDIA DeepStream으로 탐지 환경을 구성하고, 분석 결과는 MySQL bulk insert로 저장해 웹소켓으로 대시보드에 주기적으로 전달했으며, RTSP 영상은 WebRTC로 변환해 브라우저에서 실시간 재생되도록 했습니다.</dd>
+                  <dt>기술</dt><dd class="tech">Spring, MySQL, DeepStream, WebSocket, WebRTC, RTSP</dd>
                 </dl>
-                <ul class="tags"><li>DeepStream</li><li>MySQL</li><li>WebSocket</li><li>WebRTC</li><li>RTSP</li></ul>
               </div>
             </article>
             <article class="project feature">
@@ -131,8 +131,8 @@
                   <dt>배경</dt><dd>국립생태원이 아프리카돼지열병을 옮길 수 있는 야생 동물의 이동을 감시하기 위해 수주한 시스템의 대시보드를 개발했습니다.</dd>
                   <dt>과제</dt><dd>넓은 지역에 흩어진 CCTV와 트랩 카메라의 탐지 결과를 한 화면에서 파악할 수 있어야 했습니다.</dd>
                   <dt>해결</dt><dd>그래서 CrowdWatcher에서 쓴 DeepStream 기반 구조를 활용해, 실시간 CCTV 감지와 트랩 카메라 사진의 야생 동물 종 판별 결과를 대시보드에 모았습니다.</dd>
+                  <dt>기술</dt><dd class="tech">PHP, MySQL, DeepStream, WebSocket, WebRTC, RTSP</dd>
                 </dl>
-                <ul class="tags"><li>DeepStream</li><li>CCTV 실시간 감지</li><li>종 판별</li></ul>
               </div>
             </article>
             <article class="project">
@@ -144,8 +144,8 @@
                   <dt>배경</dt><dd>체험관 방문객이 전시를 돌며 스탬프를 모으는 투어 앱의 API 서버 프로젝트입니다.</dd>
                   <dt>과제</dt><dd>방문객이 실제로 그 장소에 왔는지를 간단하고 확실하게 확인해야 했습니다.</dd>
                   <dt>해결</dt><dd>장소마다 QR 코드를 두어 스탬프를 인증하는 방식으로 풀었습니다. 서버는 CodeIgniter로 전체 개발에 참여했습니다.</dd>
+                  <dt>기술</dt><dd class="tech">PHP, CodeIgniter, Vue.js</dd>
                 </dl>
-                <ul class="tags"><li>PHP</li><li>CodeIgniter</li><li>QR 인증</li></ul>
               </div>
             </article>
             <article class="project">
@@ -157,8 +157,8 @@
                   <dt>배경</dt><dd>암웨이 판매자들이 사용하는 업무 프로그램의 유지보수를 맡았습니다.</dd>
                   <dt>과제</dt><dd>정기 결제를 사람 손을 거치지 않고 안정적으로 처리해야 했고, 그 와중에 GCM 서비스 종료로 푸시 알림이 끊길 상황이었습니다.</dd>
                   <dt>해결</dt><dd>빌링키를 저장해 cron이 주기마다 결제를 실행하도록 자동화했고, 푸시 모듈을 FCM으로 교체해 푸시 알림이 중단되지 않도록 대응했습니다.</dd>
+                  <dt>기술</dt><dd class="tech">FCM, 제로보드</dd>
                 </dl>
-                <ul class="tags"><li>빌링키 정기 결제</li><li>cron</li><li>FCM</li></ul>
               </div>
             </article>
             <article class="project">
@@ -170,8 +170,8 @@
                   <dt>배경</dt><dd>대구 지역 케이블TV 푸른방송의 홈페이지 리뉴얼 프로젝트입니다.</dd>
                   <dt>과제</dt><dd>오래된 ASP 기반 사이트라 유지보수와 기능 추가가 어려웠습니다.</dd>
                   <dt>해결</dt><dd>CodeIgniter 프레임워크 기반으로 새로 구축해 관리가 쉬운 구조로 바꿨습니다.</dd>
+                  <dt>기술</dt><dd class="tech">PHP, CodeIgniter</dd>
                 </dl>
-                <ul class="tags"><li>PHP</li><li>CodeIgniter</li><li>ASP 이전</li></ul>
               </div>
             </article>
             <article class="project">
@@ -183,8 +183,8 @@
                   <dt>배경</dt><dd>홍보 수단이 마땅치 않은 소상공인이 단골 고객에게 직접 소식을 전할 수 있도록 만든 앱입니다.</dd>
                   <dt>과제</dt><dd>별도의 외부 문자 발송 서비스 없이도 많은 고객에게 한 번에 문자를 보내야 하는 것이 과제였습니다.</dd>
                   <dt>해결</dt><dd>그래서 홍보 자료 작성부터 발송까지 한 흐름으로 묶고, 대량 발송은 Android 메시지 앱을 통해 처리하도록 설계했습니다.</dd>
+                  <dt>기술</dt><dd class="tech">PHP, Android</dd>
                 </dl>
-                <ul class="tags"><li>Android</li><li>SMS 대량 발송</li></ul>
               </div>
             </article>
           </div>

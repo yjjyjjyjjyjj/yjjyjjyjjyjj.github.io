@@ -107,8 +107,6 @@ h1, h2, h3, p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
 .project dl { display: grid; grid-template-columns: 44px 1fr; gap: 10px 14px; margin: 18px 0 0; font-size: 15px; line-height: 1.75; }
 .project dt { font-weight: 700; }
 .project dd { margin: 0; color: var(--body); word-break: keep-all; overflow-wrap: break-word; }
-.project .tags { display: flex; flex-wrap: wrap; list-style: none; margin: 16px 0 0; padding: 0; font-size: 14px; font-weight: 600; }
-.project .tags li:not(:last-child)::after { content: ","; margin-right: 5px; }
 .feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center; }
 .feature .thumb { aspect-ratio: 16 / 10; margin-bottom: 0; }
 .feature .thumb img { inset: 4%; width: 92%; height: 92%; }
