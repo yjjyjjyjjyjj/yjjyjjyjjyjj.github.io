@@ -102,13 +102,13 @@
 
         const skills = [...doc.querySelectorAll(".skill-cols > div")].map((g) => ({
           title: text(g.querySelector("h3")),
-          chips: [...g.querySelectorAll(".chip")].map((c) => ({ name: visibleText(c), main: c.classList.contains("main") })),
+          items: [...g.querySelectorAll(".skill")].map((c) => ({ name: visibleText(c), main: c.classList.contains("main") })),
         }));
 
         const projects = [...doc.querySelectorAll(".project")].map((p) => ({
           name: text(p.querySelector("h3")),
-          desc: text(p.querySelector("p")),
-          role: p.dataset.role || "",
+          desc: [...p.querySelectorAll("dd")].map(text).join(" "),
+          role: text(p.querySelector(".role")),
           tech: [...p.querySelectorAll(".tags li")].map(text),
         }));
 
@@ -139,7 +139,7 @@
           </div></section>
 
           <section class="skills"><h2>주요 기술</h2><div class="rows">${skills.map((g) => `
-            <div class="row"><strong>${esc(g.title)}</strong><div>${g.chips.map((c) => `<span class="${c.main ? "main" : ""}">${esc(c.name)}</span>`).join(" · ")}</div></div>`).join("")}
+            <div class="row"><strong>${esc(g.title)}</strong><div>${g.items.map((c) => `<span class="${c.main ? "main" : ""}">${esc(c.name)}</span>`).join(" · ")}</div></div>`).join("")}
           </div></section>
 
           <section><h2>프로젝트 소개</h2>
